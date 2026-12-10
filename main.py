@@ -41,3 +41,46 @@ if __name__ == "__main__":
             print_board(board)
             check_result, finished = check_for_winner(board, round)
             round += 1
+def create_board():
+    pass  # Placeholder for the create_board function implementation
+
+def print_board(board):
+    pass  # Placeholder for the print_board function implementation
+
+def select_marker(round):
+    pass  # Placeholder for the select_marker function implementation
+
+def select_field():
+    pass  # Placeholder for the select_field function implementation
+
+def check_if_field_is_empty():
+    pass  # Placeholder for the check_if_field_is_empty function implementation
+
+def place_marker():
+    pass  # Placeholder for the place_marker function implementation
+
+def check_for_winner():
+    pass  # Placeholder for the check_for_winner function implementation
+
+if __name__ == "__main__":
+    board = create_board()
+    print_board(board)
+    round = 0
+    finished = False
+    while not finished:
+        current_marker = select_marker(round)
+        selected_field = select_field()
+        try:
+            is_empty = check_if_field_is_empty(selected_field,board)
+        except IndexError:
+            print("Invalid field selection. Please try again.")
+            continue
+        else:
+            while not is_empty:
+                selected_field = select_field()
+                is_empty = check_if_field_is_empty(selected_field,board)
+            board = place_marker(selected_field, current_marker, board)
+            print("Current board state:")
+            print_board(board)
+            check_result, finished = check_for_winner(board, round)
+            round += 1
