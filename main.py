@@ -18,7 +18,19 @@ def select_marker(round):
     return marker
 
 def select_field():
-    pass  # Placeholder for the select_field function implementation
+    valid = False
+    while not valid:
+        try:
+            selected_row = int(input("Please select a row (0-2): "))
+            selected_column = int(input("Please select a column (0-2): "))
+            if selected_row in range(3) and selected_column in range(3):
+                valid = True
+            else:
+                print("Invalid selection. Please choose values between 0 and 2.")
+        except ValueError:
+            print("Invalid input. Please enter numeric values.")
+    print(f"Row {selected_row} and Column {selected_column} selected")
+    return (selected_row, selected_column)
 
 def check_if_field_is_empty():
     pass  # Placeholder for the check_if_field_is_empty function implementation
