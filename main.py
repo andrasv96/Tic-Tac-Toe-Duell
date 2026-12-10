@@ -1,5 +1,9 @@
 def create_board():
-    pass  # Placeholder for the create_board function implementation
+    board = []
+    for i in range(3):
+        row = ["_", "_", "_"]
+        board.append(row)
+    return board
 
 def print_board(board):
     pass  # Placeholder for the print_board function implementation
