@@ -10,7 +10,12 @@ def print_board(board):
         print(board[i])
 
 def select_marker(round):
-    pass  # Placeholder for the select_marker function implementation
+    if (round % 2) == 0:
+        marker = "x"
+    elif (round % 2) == 1:
+        marker = "o"
+    print(f"Round of Player {marker}")
+    return marker
 
 def select_field():
     pass  # Placeholder for the select_field function implementation
