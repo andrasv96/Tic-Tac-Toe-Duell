@@ -6,7 +6,8 @@ def create_board():
     return board
 
 def print_board(board):
-    pass  # Placeholder for the print_board function implementation
+    for i in range(3):
+        print(board[i])
 
 def select_marker(round):
     pass  # Placeholder for the select_marker function implementation
