@@ -32,8 +32,14 @@ def select_field():
     print(f"Row {selected_row} and Column {selected_column} selected")
     return (selected_row, selected_column)
 
-def check_if_field_is_empty():
-    pass  # Placeholder for the check_if_field_is_empty function implementation
+def check_if_field_is_empty(field,board):
+    row, column = field
+    if board[row][column] != "_":
+        print("Please select other field")
+        return False
+    else:
+        print("Selected field is empty.")
+        return True
 
 def place_marker():
     pass  # Placeholder for the place_marker function implementation
