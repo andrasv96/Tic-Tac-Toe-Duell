@@ -41,8 +41,10 @@ def check_if_field_is_empty(field,board):
         print("Selected field is empty.")
         return True
 
-def place_marker():
-    pass  # Placeholder for the place_marker function implementation
+def place_marker(field,marker,board):
+    row, column = field
+    board[row][column] = marker
+    return board
 
 def check_for_winner():
     pass  # Placeholder for the check_for_winner function implementation
