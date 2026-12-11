@@ -46,8 +46,49 @@ def place_marker(field,marker,board):
     board[row][column] = marker
     return board
 
-def check_for_winner():
-    pass  # Placeholder for the check_for_winner function implementation
+def check_for_winner(board,round):
+    result = None
+    finished = False
+    winning_marker = None
+    # Check columns for a winner
+    for col in range(3):
+        if (board[0][col] == board[1][col]) and (board[1][col] == board[2][col]):
+            if board[2][col] != "_":
+                print("We have a winner in the columns!")
+                finished = True
+                winning_marker = board[2][col]
+
+    # Check rows for a winner
+    for row in range(3):
+        if (board[row][0] == board[row][1]) and (board[row][1] == board[row][2]):
+            if board[row][2] != "_":
+                print("We have a winner in the rows!")
+                finished = True
+                winning_marker = board[row][2]
+
+    # Check diagonals for a winner
+    if (board[0][0] == board[1][1]) and (board[1][1] == board[2][2]):
+        if board[0][0] != "_":
+            print("We have a winner in the diagonals!")
+            finished = True
+            winning_marker = board[0][0]
+    elif (board[2][0] == board[1][1]) and (board[1][1] == board[0][2]):
+        if board[2][0] != "_":
+            print("We have a winner in the diagonals!")
+            finished = True
+            winning_marker = board[2][0]
+
+    if round == 8 and not finished:
+        winning_marker = "="
+        finished = True
+    if winning_marker == "x":
+        result = "x has won!"
+    elif winning_marker == "o":
+        result = "o has won!"
+    elif winning_marker == "=":
+        result = "It's a draw!"
+
+    return result, finished
 
 if __name__ == "__main__":
     board = create_board()
