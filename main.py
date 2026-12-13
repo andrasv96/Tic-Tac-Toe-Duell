@@ -46,49 +46,37 @@ def place_marker(field,marker,board):
     board[row][column] = marker
     return board
 
-def check_for_winner(board,round):
-    result = None
-    finished = False
+def check_for_winner(board, round=None):
     winning_marker = None
-    # Check columns for a winner
-    for col in range(3):
-        if (board[0][col] == board[1][col]) and (board[1][col] == board[2][col]):
-            if board[2][col] != "_":
-                print("We have a winner in the columns!")
-                finished = True
-                winning_marker = board[2][col]
 
-    # Check rows for a winner
     for row in range(3):
-        if (board[row][0] == board[row][1]) and (board[row][1] == board[row][2]):
-            if board[row][2] != "_":
-                print("We have a winner in the rows!")
-                finished = True
-                winning_marker = board[row][2]
+        if board[row][0] != "_" and board[row][0] == board[row][1] == board[row][2]:
+            winning_marker = board[row][0]
+            print("We have a winner in the rows!")
+            break
 
-    # Check diagonals for a winner
-    if (board[0][0] == board[1][1]) and (board[1][1] == board[2][2]):
-        if board[0][0] != "_":
-            print("We have a winner in the diagonals!")
-            finished = True
-            winning_marker = board[0][0]
-    elif (board[2][0] == board[1][1]) and (board[1][1] == board[0][2]):
-        if board[2][0] != "_":
-            print("We have a winner in the diagonals!")
-            finished = True
-            winning_marker = board[2][0]
+    if winning_marker is None:
+        for col in range(3):
+            if board[0][col] != "_" and board[0][col] == board[1][col] == board[2][col]:
+                winning_marker = board[0][col]
+                print("We have a winner in the columns!")
+                break
 
-    if round == 8 and not finished:
-        winning_marker = "="
-        finished = True
+    if winning_marker is None:
+        if board[1][1] != "_" and (
+            board[0][0] == board[1][1] == board[2][2]
+            or board[2][0] == board[1][1] == board[0][2]
+        ):
+            winning_marker = board[1][1]
+            print("We have a winner in the diagonals!")
+
     if winning_marker == "x":
-        result = "x has won!"
-    elif winning_marker == "o":
-        result = "o has won!"
-    elif winning_marker == "=":
-        result = "It's a draw!"
-
-    return result, finished
+        return "x has won!", True
+    if winning_marker == "o":
+        return "o has won!", True
+    if all(board[row][column] != "_" for row in range(3) for column in range(3)):
+        return "It's a draw!", True
+    return None, False
 
 if __name__ == "__main__":
     board = create_board()
@@ -112,3 +100,5 @@ if __name__ == "__main__":
             print_board(board)
             check_result, finished = check_for_winner(board, round)
             round += 1
+            if finished:
+                print(check_result)
