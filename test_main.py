@@ -1,4 +1,8 @@
+import io
+import runpy
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 import main
 
@@ -63,6 +67,58 @@ class TicTacToeTests(unittest.TestCase):
         main.place_marker((1, 2), "x", board)
         self.assertEqual(board[1][2], "x")
         self.assertFalse(main.check_if_field_is_empty((1, 2), board))
+
+    def test_select_field_rejects_out_of_range_rows(self):
+        output = io.StringIO()
+        with patch("builtins.input", side_effect=["3", "0", "-1", "1", "1", "2"]):
+            with redirect_stdout(output):
+                field = main.select_field()
+
+        self.assertEqual(field, (1, 2))
+        self.assertEqual(output.getvalue().count("Invalid selection"), 2)
+
+    def test_select_field_rejects_out_of_range_columns(self):
+        output = io.StringIO()
+        with patch("builtins.input", side_effect=["0", "3", "1", "-1", "1", "2"]):
+            with redirect_stdout(output):
+                field = main.select_field()
+
+        self.assertEqual(field, (1, 2))
+        self.assertEqual(output.getvalue().count("Invalid selection"), 2)
+
+    def test_select_field_rejects_non_numeric_row(self):
+        output = io.StringIO()
+        with patch("builtins.input", side_effect=["abc", "0", "1", "2"]):
+            with redirect_stdout(output):
+                field = main.select_field()
+
+        self.assertEqual(field, (0, 1))
+        self.assertIn("Invalid input. Please enter numeric values.", output.getvalue())
+
+    def test_select_field_rejects_non_numeric_column(self):
+        output = io.StringIO()
+        with patch("builtins.input", side_effect=["0", "abc", "1", "2"]):
+            with redirect_stdout(output):
+                field = main.select_field()
+
+        self.assertEqual(field, (1, 2))
+        self.assertIn("Invalid input. Please enter numeric values.", output.getvalue())
+
+    def test_game_reprompts_after_invalid_and_occupied_selections(self):
+        output = io.StringIO()
+        inputs = [
+            "3", "0", "0", "3", "0", "0",
+            "0", "0", "1", "1",
+            "0", "1", "1", "0", "0", "2",
+        ]
+        with patch("builtins.input", side_effect=inputs):
+            with redirect_stdout(output):
+                runpy.run_path(main.__file__, run_name="__main__")
+
+        game_output = output.getvalue()
+        self.assertIn("Invalid selection", game_output)
+        self.assertIn("Please select other field", game_output)
+        self.assertIn("x has won!", game_output)
 
 
 if __name__ == "__main__":
